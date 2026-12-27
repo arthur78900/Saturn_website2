@@ -1,0 +1,318 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SATURN — Beyond The Universe</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Inter:wght@300;400;500;700&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ background:#050711;color:#fff;
+ font-family:Inter,sans-serif;overflow-x:hidden;
+}
+body:before{
+ content:"";position:fixed;inset:0;z-index:-1;
+ background:
+ radial-gradient(ellipse at 75% 20%,#34274b55,transparent 45%),
+ radial-gradient(ellipse at 15% 70%,#162b4a55,transparent 50%),
+ #050711;
+}
+#stars{position:fixed;inset:0;z-index:-1;pointer-events:none}
+header{
+ position:fixed;top:0;width:100%;z-index:10;
+ padding:24px 7%;display:flex;justify-content:space-between;
+ align-items:center;background:#080b1680;
+ backdrop-filter:blur(18px);border-bottom:1px solid #ffffff12;
+}
+.logo{font:800 22px Orbitron;color:#e7c895;letter-spacing:4px}
+nav{display:flex;gap:32px}
+nav a{color:#b7b9c9;text-decoration:none;font-size:13px;transition:.3s}
+nav a:hover{color:#f4d49e}
+.hero{
+ min-height:100vh;display:flex;align-items:center;
+ padding:130px 10% 70px;position:relative;
+}
+.hero-content{max-width:520px;z-index:2}
+.tag{color:#d7b77e;letter-spacing:5px;font-size:11px}
+h1{
+ font:800 clamp(55px,9vw,110px)/1 Orbitron;
+ margin:25px 0;background:linear-gradient(120deg,#fff,#c9a878);
+ color:transparent;background-clip:text;
+}
+.hero p{color:#aeb4c6;line-height:1.9;font-size:15px;max-width:430px}
+.btn{
+ display:inline-block;margin-top:35px;padding:16px 30px;
+ background:linear-gradient(120deg,#e8c993,#a98552);
+ color:#090b12;text-decoration:none;border-radius:3px;
+ font-size:12px;font-weight:700;letter-spacing:2px;
+ transition:.3s;
+}
+.btn:hover{transform:translateY(-5px);box-shadow:0 10px 40px #d5b27a44}
+.planet{
+ position:absolute;width:min(48vw,570px);aspect-ratio:1;
+ right:5%;top:50%;transform:translateY(-50%);
+ border-radius:50%;
+ background:
+ radial-gradient(ellipse at 35% 30%,#e6d2aa 0%,#c5a77c 19%,
+ #a9825c 34%,#5b493e 55%,#171725 82%);
+ box-shadow:inset -45px -20px 90px #000c,
+ 0 0 100px #c9a66a32;
+ animation:float 7s ease-in-out infinite;
+}
+.planet:before{
+ content:"";position:absolute;inset:18% -45%;
+ border-radius:50%;transform:rotate(-17deg);
+ background:repeating-linear-gradient(
+  180deg,transparent 0 8px,#d8c29b 9px 12px,
+  #74604c 14px 17px,transparent 19px 24px);
+ -webkit-mask:radial-gradient(ellipse,transparent 0 42%,#000 44% 62%,transparent 64%);
+ mask:radial-gradient(ellipse,transparent 0 42%,#000 44% 62%,transparent 64%);
+}
+.planet:after{
+ content:"";position:absolute;inset:18% -45%;
+ border-radius:50%;transform:rotate(-17deg);
+ border:2px solid #e6c99766;
+ box-shadow:0 0 30px #d7b77e44;
+}
+@keyframes float{
+ 0%,100%{margin-top:0}
+ 50%{margin-top:-20px}
+}
+.scroll{
+ position:absolute;bottom:30px;left:50%;transform:translateX(-50%);
+ color:#858ba0;font-size:10px;letter-spacing:4px;
+}
+section{padding:110px 10%}
+.section-tag{text-align:center;color:#d4b17c;letter-spacing:5px;font-size:10px}
+h2{
+ font:600 clamp(30px,5vw,50px) Orbitron;
+ text-align:center;margin:20px 0 55px;
+}
+.intro{
+ max-width:750px;margin:auto;text-align:center;
+ color:#aeb4c6;line-height:2;font-size:16px;
+}
+.stats{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ gap:18px;margin-top:65px;
+}
+.stat{
+ background:linear-gradient(145deg,#171b2c,#0c1020);
+ border:1px solid #ffffff13;padding:30px 15px;text-align:center;
+ transition:.3s;
+}
+.stat:hover{border-color:#c9a66a;transform:translateY(-8px)}
+.stat strong{
+ display:block;font:600 27px Orbitron;color:#e7c895;
+ margin-bottom:12px;
+}
+.stat span{font-size:11px;color:#969db2}
+.cards{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
+}
+.card{
+ background:#111629;border:1px solid #ffffff12;
+ padding:30px;min-height:220px;transition:.35s;
+}
+.card:hover{transform:translateY(-8px);border-color:#c9a66a}
+.card .icon{font-size:30px;margin-bottom:25px}
+.card h3{font:600 17px Orbitron;color:#e6c58e;margin-bottom:15px}
+.card p{font-size:13px;color:#a7aec1;line-height:1.8}
+.mission{
+ display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;
+}
+.mission img{width:100%;border-radius:5px;box-shadow:0 0 60px #c4a16d22}
+.mission h2{text-align:left;margin:20px 0}
+.mission p{color:#aeb4c6;line-height:2;font-size:14px}
+.moons{text-align:center}
+.moon-list{display:flex;justify-content:center;flex-wrap:wrap;gap:20px}
+.moon{
+ padding:30px 40px;background:#141a2d;
+ border:1px solid #ffffff12;min-width:170px;
+}
+.moon h3{color:#e5c48e;font:600 14px Orbitron;margin-bottom:10px}
+.moon p{font-size:12px;color:#aeb4c6}
+footer{
+ padding:45px 10%;border-top:1px solid #ffffff15;
+ text-align:center;color:#747e94;font-size:11px;letter-spacing:3px;
+}
+.reveal{opacity:0;transform:translateY(35px);transition:1s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@media(max-width:800px){
+ .hero{padding-top:130px;min-height:100vh;flex-direction:column;
+ justify-content:center;align-items:flex-start}
+ .planet{position:relative;right:auto;top:auto;transform:none;
+ width:75vw;align-self:center;margin-top:40px}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .cards{grid-template-columns:1fr}
+ .mission{grid-template-columns:1fr}
+ nav{gap:12px}nav a{font-size:10px}
+ header{padding:20px 4%}
+ .logo{font-size:17px}
+}
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas>
+
+<header>
+ <div class="logo">SATURN.</div>
+ <nav>
+  <a href="#about">ПЛАНЕТА</a>
+  <a href="#facts">ФАКТИ</a>
+  <a href="#mission">МІСІЇ</a>
+  <a href="#moons">СУПУТНИКИ</a>
+ </nav>
+</header>
+
+<div class="hero">
+ <div class="hero-content">
+  <div class="tag">SOLAR SYSTEM / 06</div>
+  <h1>SATURN</h1>
+  <p>Світ крижаних кілець, гігантських штормів
+  та загадкових супутників. Відкрий одну з
+  найкрасивіших планет нашого Всесвіту.</p>
+  <a href="#about" class="btn">ПОЧАТИ ДОСЛІДЖЕННЯ ↗</a>
+ </div>
+ <div class="planet"></div>
+ <div class="scroll">SCROLL TO EXPLORE ↓</div>
+</div>
+
+<section id="about" class="reveal">
+ <div class="section-tag">THE GIANT</div>
+ <h2>Володар кілець</h2>
+ <p class="intro">
+ Сатурн — шоста планета від Сонця та другий за розміром
+ газовий гігант Сонячної системи. Його неймовірні кільця
+ простягаються на сотні тисяч кілометрів і складаються
+ переважно з льоду, пилу та кам'янистих уламків.
+ </p>
+ <div class="stats">
+  <div class="stat"><strong>120 536</strong><span>ДІАМЕТР, КМ</span></div>
+  <div class="stat"><strong>29,4</strong><span>ЗЕМНИХ РОКІВ</span></div>
+  <div class="stat"><strong>10,7</strong><span>ГОДИН — ДОБА</span></div>
+  <div class="stat"><strong>1,43 млрд</strong><span>КМ ДО СОНЦЯ</span></div>
+ </div>
+</section>
+
+<section id="facts" class="reveal">
+ <div class="section-tag">DISCOVER THE UNKNOWN</div>
+ <h2>Таємниці Сатурна</h2>
+ <div class="cards">
+  <div class="card">
+   <div class="icon">💍</div>
+   <h3>Величезні кільця</h3>
+   <p>Кільця Сатурна мають складну структуру з численними
+   проміжками та окремими частинами.</p>
+  </div>
+  <div class="card">
+   <div class="icon">🌪️</div>
+   <h3>Гексагональний шторм</h3>
+   <p>На північному полюсі існує дивовижна атмосферна
+   структура у формі шестикутника.</p>
+  </div>
+  <div class="card">
+   <div class="icon">🌊</div>
+   <h3>Титан</h3>
+   <p>На найбільшому супутнику Сатурна є озера та моря
+   з рідкого метану й етану.</p>
+  </div>
+  <div class="card">
+   <div class="icon">🧊</div>
+   <h3>Крижаний світ</h3>
+   <p>Енцелад викидає в космос струмені водяної пари
+   та крижаних частинок.</p>
+  </div>
+  <div class="card">
+   <div class="icon">☁️</div>
+   <h3>Газовий гігант</h3>
+   <p>Сатурн не має твердої поверхні, на яку можна
+   було б просто приземлитися.</p>
+  </div>
+  <div class="card">
+   <div class="icon">🪐</div>
+   <h3>Низька густина</h3>
+   <p>Середня густина Сатурна менша за густину води.</p>
+  </div>
+ </div>
+</section>
+
+<section id="mission" class="reveal">
+ <div class="mission">
+  <img src="https://images-assets.nasa.gov/image/PIA17172/PIA17172~orig.jpg"
+       alt="Космічний апарат Cassini біля Сатурна">
+  <div>
+   <div class="section-tag" style="text-align:left">SPACE EXPLORATION</div>
+   <h2>Місія Cassini</h2>
+   <p>
+   Космічний апарат Cassini досліджував Сатурн,
+   його кільця та супутники протягом багатьох років.
+   Він передав на Землю неймовірні зображення
+   та важливі наукові відкриття.
+   </p>
+   <a class="btn" href="https://science.nasa.gov/mission/cassini/"
+      target="_blank">ДІЗНАТИСЯ БІЛЬШЕ ↗</a>
+  </div>
+ </div>
+</section>
+
+<section id="moons" class="moons reveal">
+ <div class="section-tag">SATURN'S SYSTEM</div>
+ <h2>Світи навколо Сатурна</h2>
+ <div class="moon-list">
+  <div class="moon"><h3>TITAN</h3><p>Найбільший супутник</p></div>
+  <div class="moon"><h3>ENCELADUS</h3><p>Крижаний океан</p></div>
+  <div class="moon"><h3>RHEA</h3><p>Крижаний супутник</p></div>
+  <div class="moon"><h3>IAPETUS</h3><p>Незвичайна поверхня</p></div>
+ </div>
+</section>
+
+<footer>
+ SATURN. — BEYOND THE UNIVERSE
+ <p style="margin-top:15px">ДОСЛІДЖУЙ. ВІДКРИВАЙ. МРІЙ.</p>
+</footer>
+
+<script>
+const canvas=document.getElementById('stars');
+const ctx=canvas.getContext('2d');
+let stars=[];
+
+function resize(){
+ canvas.width=innerWidth;
+ canvas.height=innerHeight;
+ stars=Array.from({length:180},()=>({
+  x:Math.random()*canvas.width,
+  y:Math.random()*canvas.height,
+  r:Math.random()*1.5,
+  a:Math.random()
+ }));
+}
+function draw(){
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+ stars.forEach(s=>{
+  s.a+= (Math.random()-.5)*.04;
+  s.a=Math.max(.15,Math.min(1,s.a));
+  ctx.fillStyle=`rgba(255,255,255,${s.a})`;
+  ctx.beginPath();
+  ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+  ctx.fill();
+ });
+ requestAnimationFrame(draw);
+}
+resize();draw();
+window.addEventListener('resize',resize);
+
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(e=>{
+  if(e.isIntersecting)e.target.classList.add('visible');
+ });
+},{threshold:.12});
+
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
